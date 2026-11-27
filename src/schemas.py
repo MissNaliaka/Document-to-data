@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 
 class MPCDecision(BaseModel):
     meeting_month: str = Field(
-        pattern=r"^d{4}-(0[1-9]|1[0-2])$",
+        pattern=r"^\d{4}-(0[1-9]|1[0-2])$",
         description="Month of the MPC meeting as YYYY-MM, example: 2026-02"
     )
     meeting_date: date | None = Field(
@@ -50,6 +50,7 @@ class MonetaryPolicyStatement(BaseModel):
 
     @model_validator(mode="after")
     def rate_chain_is_consistent(self):
+        raise ValueError("TEST ONLY: forced failure")
         for prev, cur in zip(self.decisions, self.decisions[1:]):
             expected = round(prev.cbr_after_pct + cur.change_bps / 100, 2)
             if abs(cur.cbr_after_pct - expected) > 0.001:
