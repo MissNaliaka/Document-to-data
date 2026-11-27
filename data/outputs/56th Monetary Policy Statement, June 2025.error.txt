@@ -1,3 +1,0 @@
-1 validation error for MonetaryPolicyStatement
-  Value error, TEST ONLY: forced failure [type=value_error, input_value={'statement_number': 56, ...flation_source_page': 7}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error
