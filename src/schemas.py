@@ -50,7 +50,6 @@ class MonetaryPolicyStatement(BaseModel):
 
     @model_validator(mode="after")
     def rate_chain_is_consistent(self):
-        raise ValueError("TEST ONLY: forced failure")
         for prev, cur in zip(self.decisions, self.decisions[1:]):
             expected = round(prev.cbr_after_pct + cur.change_bps / 100, 2)
             if abs(cur.cbr_after_pct - expected) > 0.001:

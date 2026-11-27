@@ -1,0 +1,32 @@
+{
+  "statement_number": 58,
+  "period_end_month": "2026-06",
+  "decisions": [
+    {
+      "meeting_month": "2026-02",
+      "meeting_date": "2026-02-10",
+      "decision": "lowered",
+      "change_bps": -25,
+      "cbr_after_pct": 8.75,
+      "source_page": 9
+    },
+    {
+      "meeting_month": "2026-04",
+      "meeting_date": "2026-04-08",
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 8.75,
+      "source_page": 9
+    },
+    {
+      "meeting_month": "2026-06",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 8.75,
+      "source_page": 6
+    }
+  ],
+  "overall_inflation_end_pct": 6.4,
+  "inflation_source_page": 6
+}
