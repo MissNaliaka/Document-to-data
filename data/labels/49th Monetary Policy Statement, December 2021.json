@@ -1,0 +1,29 @@
+{
+  "statement_number": 49,
+  "period_end_month": "2021-12",
+  "decisions": [
+    {
+      "meeting_month": "2021-07",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 7.00
+    },
+    {
+      "meeting_month": "2021-09",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 7.00
+    },
+    {
+      "meeting_month": "2021-11",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 7.00
+    }
+  ],
+  "overall_inflation_end_pct": 5.7,
+  "_notes": "Due to the COVID-19 pandemic, the MPC held fewer meetings in the second half of the year. It was mentioned that meetings were held in November and December 2021, but no details about the change in cbr for these specific meetings are available."
+}

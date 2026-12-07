@@ -1,0 +1,29 @@
+{
+  "statement_number": 54,
+  "period_end_month": "2024-06",
+  "decisions": [
+    {
+      "meeting_month": "2024-02",
+      "meeting_date": null,
+      "decision": "raised",
+      "change_bps": 50,
+      "cbr_after_pct": 13.00
+    },
+    {
+      "meeting_month": "2024-04",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 13.00
+    },
+    {
+      "meeting_month": "2024-06",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 13.00
+    }
+  ],
+  "overall_inflation_end_pct": 4.6,
+  "_notes": ""
+}

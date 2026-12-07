@@ -1,0 +1,29 @@
+{
+  "statement_number": 57,
+  "period_end_month": "2025-12",
+  "decisions": [
+    {
+      "meeting_month": "2025-08",
+      "meeting_date": null,
+      "decision": "lowered",
+      "change_bps": -25,
+      "cbr_after_pct": 9.50
+    },
+    {
+      "meeting_month": "2025-10",
+      "meeting_date": null,
+      "decision": "lowered",
+      "change_bps": -25,
+      "cbr_after_pct": 9.25
+    },
+    {
+      "meeting_month": "2025-12",
+      "meeting_date": null,
+      "decision": "lowered",
+      "change_bps": -25,
+      "cbr_after_pct": 9.00
+    }
+  ],
+  "overall_inflation_end_pct": 4.5,
+  "_notes": ""
+}

@@ -1,0 +1,29 @@
+{
+  "statement_number": 53,
+  "period_end_month": "2023-12",
+  "decisions": [
+    {
+      "meeting_month": "2023-08",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 10.50
+    },
+    {
+      "meeting_month": "2023-10",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 10.50
+    },
+    {
+      "meeting_month": "2023-12",
+      "meeting_date": null,
+      "decision": "raised",
+      "change_bps": 200,
+      "cbr_after_pct": 12.50
+    }
+  ],
+  "overall_inflation_end_pct": 6.6,
+  "_notes": ""
+}

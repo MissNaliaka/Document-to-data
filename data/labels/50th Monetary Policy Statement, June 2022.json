@@ -1,0 +1,29 @@
+{
+  "statement_number": 50,
+  "period_end_month": "2022-06",
+  "decisions": [
+    {
+      "meeting_month": "2022-01",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 7.00
+    },
+    {
+      "meeting_month": "2022-03",
+      "meeting_date": null,
+      "decision": "retained",
+      "change_bps": 0,
+      "cbr_after_pct": 7.00
+    },
+    {
+      "meeting_month": "2022-05",
+      "meeting_date": null,
+      "decision": "raised",
+      "change_bps": 50,
+      "cbr_after_pct": 7.50
+    }
+  ],
+  "overall_inflation_end_pct": 7.9,
+  "_notes": ""
+}
