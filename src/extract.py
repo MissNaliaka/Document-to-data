@@ -1,21 +1,22 @@
-from pydantic import ValidationError
-import time
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
+from pydantic import ValidationError
+
 from src.pdf_reader import format_for_llm, read_pages
 from src.schemas import MonetaryPolicyStatement
 
 load_dotenv()  # must run before reading the key
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-MODEL = "gemini-3.6-flash"  # check Google's docs for the current Flash model name
-MAX_RETRIES = 2
-PAGES_TO_READ = set(range(1, 11))
-
+MODEL = "gemini-3.6-flash"
+MAX_RETRIES = 2  # retries when the answer fails validation
+PAGES_TO_READ = set(range(1, 16))  # PDF pages 1-15
+USAGE: list[dict] = []  # for logging usage stats
 
 SYSTEM = """You extract structured data from Central Bank of Kenya Monetary Policy Statements.
 Use only what the text states. If a value is not stated, use null where the schema allows it. Never guess.
@@ -23,10 +24,10 @@ Each page starts with a marker like [PDF PAGE 6]. For page fields, use that numb
 not any printed page number in a footer."""
 
 
-
 def call_model(contents: str) -> str:
-    for attempt in range(4):
+    for attempt in range(6):
         try:
+            started = time.perf_counter()
             response = client.models.generate_content(
                 model=MODEL,
                 contents=contents,
@@ -37,11 +38,18 @@ def call_model(contents: str) -> str:
                     "max_output_tokens": 4096,
                 },
             )
+            usage = response.usage_metadata
+            USAGE.append({
+                "seconds": round(time.perf_counter() - started, 2),
+                "prompt_tokens": getattr(usage, "prompt_token_count", None),
+                "output_tokens": getattr(usage, "candidates_token_count", None),
+                "thought_tokens": getattr(usage, "thoughts_token_count", None),
+            })
             return response.text
         except errors.ServerError:
-            if attempt == 3:
+            if attempt == 5:
                 raise
-            wait = 5 * 2**attempt  # 5s, 10s, 20s
+            wait = 5 * 2**attempt  # 5, 10, 20, 40, 80 seconds
             print(f"Gemini server error, waiting {wait}s before retrying...")
             time.sleep(wait)
 
@@ -75,7 +83,8 @@ def extract(pdf_path: str | Path) -> MonetaryPolicyStatement:
                 "Return corrected JSON. Change only what the errors require."
             )
 
+
 if __name__ == "__main__":
-    pdf = Path("data/raw/58th Monetary Policy Statement, June 2026.pdf")
+    pdf = next(Path("data/raw").glob("*58th*.pdf"))
     result = extract(pdf)
     print(result.model_dump_json(indent=2))
